@@ -2,11 +2,23 @@
 
 > **IMPORTANT NOTICE:** This project is NOT production-ready. It is provided strictly for testing, experimentation, and educational purposes only. This code has NOT undergone any security review and is NOT intended for deployment in production environments or for use with real end-users. Use at your own risk. No guarantees are made regarding security, reliability, availability, or fitness for any particular purpose.
 
-**Six rules for multi-agent LLM coding teams.** Derived from 27 controlled experiments across 13 configurations, 5 team topologies, 3 domains, and 2 model generations.
+**Seven rules for multi-agent LLM coding teams.** Derived from 40 controlled experiments across 13 configurations, 5 team topologies, 2 domains, and 2 model generations.
 
 📄 **The rules:** [AGENTS.md](./AGENTS.md)
 📝 **The evidence:** [Five Rules for Multi-Agent Coding Teams — Derived From 27 Controlled Experiments](https://junjietang.dev/blog/2026/five-rules-multi-agent-coding-teams/)
 🏢 **The framework:** Coming soon
+
+---
+
+## About
+
+`agents-md` is a compact, evidence-backed set of operating rules for building multi-agent LLM coding teams — the load-bearing decisions that separate teams which ship deployable software from teams which produce demo-ware.
+
+It is **not** a framework. It's a rules document ([AGENTS.md](./AGENTS.md)) plus a copyable team template ([`examples/minimal-team/`](./examples/minimal-team/)). The rules are framework-agnostic — apply them to CrewAI, AutoGen, LangGraph, or your own system.
+
+Every rule is derived from controlled experiments, not intuition. Each one names the failure mode it prevents and the measured outcome that motivates it. The underlying engine that produced this evidence will be released separately.
+
+**Who it's for:** anyone wiring up more than one coding agent and wondering why the output won't build, deploy, or stay consistent across runs.
 
 ---
 
@@ -18,6 +30,7 @@
 4. **One dedicated DevOps agent owns the deployment artifacts.** Nobody else writes the Dockerfile.
 5. **N≥2 runs per configuration, report variance.** One run is a story, not a result.
 6. **Define your team in Markdown, not code.** Five files per domain. Zero code changes to add a new team.
+7. **Use a proven execution harness, not a hand-rolled loop.** On realistic tasks it roughly doubled the solve rate. Judge the trajectory, not just `pass@1`.
 
 Full rules with reasoning, data, and failure modes: [AGENTS.md](./AGENTS.md).
 
