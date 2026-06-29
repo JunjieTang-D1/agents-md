@@ -2,7 +2,7 @@
 
 > **IMPORTANT NOTICE:** This project is NOT production-ready. It is provided strictly for testing, experimentation, and educational purposes only. This code has NOT undergone any security review and is NOT intended for deployment in production environments or for use with real end-users. Use at your own risk. No guarantees are made regarding security, reliability, availability, or fitness for any particular purpose.
 
-Five rules for multi-agent LLM coding teams. Derived from 27 controlled experiments across 13 configurations, 5 team topologies, 2 domains, and 2 model generations.
+Seven rules for multi-agent LLM coding teams. Derived from 40 controlled experiments across 13 configurations, 5 team topologies, 2 domains, and 2 model generations.
 
 The evidence and reasoning behind each rule is in the [companion blog post](https://junjietang.dev/blog/2026/five-rules-multi-agent-coding-teams/).
 
@@ -14,7 +14,7 @@ The evidence and reasoning behind each rule is in the [companion blog post](http
 
 **Default to 3–5 agents. Add more only when measurement says you need to.**
 
-In 18 baseline runs, 5-agent teams scored 14% higher than 10-agent teams on LLM-judged artifact quality (7.60 vs 6.64 on a 10-point scale). The gap widened with project complexity.
+In 36 baseline runs, 5-agent teams scored 14% higher than 10-agent teams on LLM-judged artifact quality (7.60 vs 6.64 on a 10-point scale). The gap widened with project complexity.
 
 Why: a single agent holds the full project in its context window. Split that context across N agents and you're compressing understanding. Every delegation drops signal. Coordination overhead grows faster than output.
 
@@ -26,7 +26,7 @@ Ask yourself: *"Can one agent hold the full context?"* If yes, don't split it.
 
 **One repo. One `src/` tree. Each agent writes only to its own paths.**
 
-Every configuration tested that used per-day folders or per-agent output directories produced zero deployable code. Every configuration that used a shared project directory with path-scoped isolation produced 18K–35K lines of working software.
+Every configuration tested that used per-day folders or per-agent output directories produced zero deployable code. Every configuration that used a shared project directory with path-scoped isolation produced 18K–32K lines of working software.
 
 Rules:
 - All agents write to one shared `project/` directory.
@@ -94,7 +94,7 @@ Rules:
 
 **One directory per domain. Five markdown files. Zero code changes to add a new team.**
 
-The first five rules tell you *what* works. This section tells you *how* to configure it. A **domain pack** is a directory with five files that fully define a multi-agent team and its project:
+The preceding rules tell you *what* works. This section tells you *how* to configure it. A **domain pack** is a directory with five files that fully define a multi-agent team and its project:
 
 ```
 domains/your-project/
@@ -113,7 +113,7 @@ Creating a new domain = copy the template directory + edit the markdown. No Pyth
 - No escaping hell for multi-line strings.
 - Extensible — add sections without breaking parsers.
 
-**TEAM.md** is where the five rules become concrete:
+**TEAM.md** is where the rules become concrete:
 
 ```markdown
 # Team Configuration
@@ -167,6 +167,32 @@ Notice how Rules 1–5 are encoded directly:
 - DevOps agent owns deployment (Rule 4)
 - Run the domain pack N≥2 times (Rule 5)
 
+## 7. Use a Proven Execution Harness
+
+**Don't hand-roll the agent loop. Build on a robust, well-tested execution harness.**
+
+The loop that turns a model's intent into file edits, test runs, and tool calls is load-bearing — and a hardened harness beats an ad-hoc one by a wide margin. In a controlled comparison holding the model fixed, a proven harness roughly *doubled* the solve rate on realistic, multi-criteria tasks for only a small increase in model calls — and produced far more tests along the way.
+
+The gap is task-dependent:
+- On trivial greenfield tasks, a hand-rolled loop and a proven harness tie. The harness looks like overhead.
+- On realistic work — multiple acceptance criteria, existing code to navigate, real failure modes — the hand-rolled loop quietly fails on cases the proven harness handles. This is exactly where it matters.
+
+Why: most of the reliability lives below the prompt — surfacing tool and test errors back to the model, stopping when tests go green, refusing to declare "done" with failing tests. A mature harness has paid for these the hard way. Reimplementing them invites silent regressions that look like model failures but aren't.
+
+Examples of proven harnesses include SWE-agent and the Simple Strands Agent (SSA) — both open-source and benchmarked on SWE-Bench. The point is to adopt one that's been hardened against real tasks, not which one.
+
+Corollary for measurement: **judge the trajectory, not just `pass@1`.** Whether the agent's stated intent matched what actually executed separates good runs from bad ones even when the final pass rate doesn't — and it points at the specific prompt, tool, or gate that needs fixing.
+
 ---
 
-*Built from AgentCorp: 27 experiments, 13 configurations, 5 team topologies, 2 domains, 2 model generations. The full framework and raw run artifacts will be released open-source soon.*
+## Supporting practices
+
+These didn't earn standalone rules, but every successful configuration used them:
+
+- **Tier your models.** Planner and judge on the strongest model; workers on a faster, cheaper one. The expensive reasoning belongs in decomposition and review, not in every line of code.
+- **Read before write.** Agents must read existing code before modifying it. Skipping this is the single most common cause of one agent clobbering another's work.
+- **Produce review artifacts on a schedule.** An architecture doc at the start, a gate review at mid-sprint, and a final review at the end. Structured checkpoints catch drift that day-to-day output hides.
+
+---
+
+*Built from AgentCorp: 40 experiments, 13 configurations, 5 team topologies, 2 domains, 2 model generations. The full framework and raw run artifacts will be released open-source soon.*

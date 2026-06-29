@@ -8,10 +8,11 @@ authors:
 repository-code: "https://github.com/JunjieTang-D1/agents-md"
 url: "https://github.com/JunjieTang-D1/agents-md"
 abstract: >-
-  Five rules for multi-agent LLM coding teams, derived from 40 controlled
+  Seven rules for multi-agent LLM coding teams, derived from 40 controlled
   experiments across 13 configurations, 5 team topologies, 2 domains, and
   2 model generations. Covers team size, directory structure, feedback
-  loops, deployment ownership, and reproducibility reporting.
+  loops, deployment ownership, reproducibility reporting, and Markdown-based
+  team definition.
 keywords:
   - multi-agent-systems
   - llm
